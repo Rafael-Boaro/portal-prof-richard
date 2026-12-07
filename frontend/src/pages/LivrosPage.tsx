@@ -125,12 +125,9 @@ export const LivrosPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                 {featuredBooks.map((book, idx) => (
-                  <div
-                    key={book.id}
-                    className="w-[78vw] max-w-[270px] sm:w-auto sm:max-w-none snap-start shrink-0"
-                  >
+                  <div key={book.id} className="min-w-0">
                     <BookCard
                       book={book}
                       onSelect={handleOpenBook}
@@ -147,7 +144,7 @@ export const LivrosPage: React.FC = () => {
           {/* Barra de Filtros por Tags Reais do Banco + Busca */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div
-              className="no-scrollbar min-w-0 flex-1 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
+              className="min-w-0 flex-1 flex flex-wrap items-center gap-2"
               role="group"
               aria-label="Filtrar livros por tema"
             >

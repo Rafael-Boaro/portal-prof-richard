@@ -122,13 +122,13 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          {/* Destaques: Carrossel com snap no celular (1ª dobra!) + Grade no desktop */}
+          {/* Destaques: Grade responsiva (1 col celular, 2 tablet, 4 desktop) sem estouro horizontal */}
           {loading ? (
-            <div className="no-scrollbar flex overflow-x-auto gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {[1, 2, 3, 4].map((n) => (
                 <div
                   key={n}
-                  className="w-[78vw] max-w-[270px] sm:w-auto sm:max-w-none shrink-0 rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-4 space-y-3"
+                  className="min-w-0 rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-4 space-y-3"
                 >
                   <div className="aspect-[3/4] rounded-xl bg-brand-paperDim dark:bg-brand-ink animate-pulse" />
                   <div className="h-5 w-4/5 rounded bg-brand-paperDim dark:bg-brand-ink animate-pulse" />
@@ -141,13 +141,10 @@ export const HomePage: React.FC = () => {
             <div className="space-y-8">
               <div
                 aria-label="Livros em destaque"
-                className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"
               >
                 {highlightedBooks.map((book, idx) => (
-                  <div
-                    key={book.id}
-                    className="w-[78vw] max-w-[270px] sm:w-auto sm:max-w-none snap-start shrink-0"
-                  >
+                  <div key={book.id} className="min-w-0">
                     <BookCard
                       book={book}
                       onSelect={setSelectedBook}

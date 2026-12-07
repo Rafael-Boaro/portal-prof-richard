@@ -34,7 +34,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     <ToastContext.Provider value={{ notify }}>
       {children}
       <div
-        className="fixed bottom-5 right-5 z-[90] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+        className="fixed bottom-20 lg:bottom-5 inset-x-4 sm:inset-x-auto sm:right-5 z-[90] flex flex-col gap-2.5 sm:max-w-sm sm:w-full pointer-events-none"
         aria-live="polite"
       >
         {toasts.map((t) => {
