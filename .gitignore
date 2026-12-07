@@ -8,6 +8,7 @@
 # Dependências e artefatos de build
 vendor/
 frontend/node_modules/
+*.tsbuildinfo
 public/app-assets/
 public/index.html
 releases/
