@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  db:
+    image: mariadb:10.11
+    container_name: portal-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:-rootpassword}
+      MARIADB_DATABASE: ${DB_DATABASE:-portal_richard}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - portal_db_data:/var/lib/mysql
+
+  web:
+    build: .
+    container_name: portal-web
+    restart: unless-stopped
+    network_mode: "host"
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+
+volumes:
+  portal_db_data:

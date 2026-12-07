@@ -1,0 +1,44 @@
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependências e artefatos de build
+vendor/
+frontend/node_modules/
+public/app-assets/
+public/index.html
+releases/
+
+# Storage, uploads e backups locais
+storage/logs/*
+storage/cache/*
+storage/pdfs/*
+storage/uploads/*
+!storage/logs/.gitkeep
+!storage/cache/.gitkeep
+!storage/pdfs/.gitkeep
+!storage/uploads/.gitkeep
+public/uploads/*
+!public/uploads/.htaccess
+database/backups/*
+
+# Sistema operacional (Windows/Linux/macOS)
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+*~
+.fuse_hidden*
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+
+# Logs e temporários
+*.log
+tmp/
