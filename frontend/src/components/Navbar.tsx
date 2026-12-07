@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { BookOpen, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
-import { getResponsiveImageProps } from '../utils/responsiveImages';
 
 interface NavbarProps {
   onOpenSearch: () => void;
@@ -21,7 +20,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
-  const logoImg = getResponsiveImageProps('/assets/images/logo.png', '40px', 256, 144);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -35,20 +33,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
           className="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink min-h-[44px]"
           aria-label="Portal Prof. Richard — Página inicial"
         >
-          <div className="w-9 h-9 rounded-xl bg-[#1E3659] border border-brand-gold/40 p-1 flex items-center justify-center shrink-0 group-hover:border-brand-goldBright transition-colors">
-            <picture className="w-full h-full flex items-center justify-center">
-              {logoImg.webpSrcSet && (
-                <source type="image/webp" srcSet={logoImg.webpSrcSet} sizes="36px" />
-              )}
-              <img
-                src={logoImg.src}
-                alt=""
-                aria-hidden="true"
-                width={36}
-                height={20}
-                className="w-full h-full object-contain"
-              />
-            </picture>
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+            <img
+              src="/assets/images/favicon.svg"
+              alt=""
+              aria-hidden="true"
+              width={36}
+              height={36}
+              className="w-full h-full object-contain"
+            />
           </div>
           <div className="flex flex-col leading-none min-w-0">
             <span className="font-serif font-semibold text-base sm:text-lg text-brand-paper tracking-tight truncate">

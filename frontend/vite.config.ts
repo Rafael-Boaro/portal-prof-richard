@@ -23,7 +23,7 @@ function servePublicAssetsInDev() {
     configureServer(server: ViteDevServer) {
       server.middlewares.use((req: IncomingMessage, res: ServerResponse, next: () => void) => {
         const urlPath = (req.url || '').split('?')[0];
-        if (urlPath.startsWith('/assets/images/') || urlPath.startsWith('/uploads/')) {
+        if (urlPath === '/favicon.ico' || urlPath.startsWith('/assets/images/') || urlPath.startsWith('/uploads/')) {
           const decoded = decodeURIComponent(urlPath);
           const candidate = path.resolve(publicDir, '.' + decoded);
           if (candidate.startsWith(publicDir + path.sep) && fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
@@ -35,6 +35,7 @@ function servePublicAssetsInDev() {
               '.webp': 'image/webp',
               '.gif': 'image/gif',
               '.svg': 'image/svg+xml',
+              '.ico': 'image/x-icon',
             };
             res.setHeader('Content-Type', mimeMap[ext] || 'application/octet-stream');
             fs.createReadStream(candidate).pipe(res);
