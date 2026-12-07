@@ -4,9 +4,18 @@ Portal educativo em produção para divulgação de livros autorais, distribuiç
 
 **Site em produção:** https://profrichard.com.br/
 
-## Visão geral
+## Visão geral e problema resolvido
 
-O portal já estava em produção anteriormente como evolução de um projeto desenvolvido na Etec Prof. Rodolpho José Del Guerra. Esta versão foi reestruturada de ponta a ponta conforme as preferências do Prof. Me. Richard para entregar uma interface mais limpa e atual, melhor organização de conteúdo, SEO técnico, segurança reforçada e autonomia completa na gestão editorial sem depender de alterações manuais no código.
+O portal já estava em produção anteriormente como evolução de um projeto desenvolvido na Etec Prof. Rodolpho José Del Guerra. Esta versão foi reestruturada de ponta a ponta conforme as preferências do Prof. Me. Richard para entregar uma interface mais limpa e atual, melhor organização de conteúdo, SEO técnico, segurança reforçada e autonomia editorial completa.
+
+Na prática, o sistema resolve três dores centrais do dia a dia do professor:
+
+1. **Disponibilidade contínua dos materiais didáticos:** antes da centralização, listas de exercícios e materiais teóricos precisavam ser reenviados manualmente por WhatsApp, e-mail ou links dispersos. Com o portal, todo o acervo do Ensino Médio (1º, 2º e 3º ano) fica organizado por série e disciplina em um único endereço público e gratuito, acessível a qualquer hora sem exigir cadastro.
+2. **Divulgação estruturada dos livros autorais e conteúdos:** os livros do professor ganharam uma vitrine própria com filtros por tema, descrição completa, capa otimizada, vídeo de apresentação, links diretos para as lojas oficiais e metadados de SEO (Open Graph, JSON-LD e sitemap dinâmico) para ampliar a descoberta orgânica.
+3. **Controle real de audiência e desempenho no painel administrativo:** o professor acompanha em um único dashboard (com recortes de Hoje, 7, 30 e 90 dias):
+   - **Acessos e audiência:** total de visitantes únicos, visualizações de página (pageviews), variação percentual em relação ao período anterior, páginas mais acessadas, origens de tráfego e dispositivos (mobile, desktop e tablet).
+   - **Desempenho individual dos livros:** quantas pessoas clicaram para abrir e ler a descrição de cada livro (`aberturas`), quantas clicaram no link da loja que vende o livro (`cliques em lojas`) e a **taxa de conversão** (`cliques / aberturas`) calculada automaticamente por obra e por loja.
+   - **Gráfico de evolução diária e funil:** gráfico temporal diário com os números consolidados do período, funil de interesse (`Visitantes -> Viram livro -> Clicaram na loja`) e exportação em CSV, tudo sem cookies de rastreamento nem armazenamento de IP puro (LGPD).
 
 O sistema opera em hospedagem compartilhada (PHP 8.2+ e MySQL/MariaDB), combinando uma API REST em PHP puro com arquitetura em camadas e uma SPA em React + TypeScript + Tailwind CSS.
 
