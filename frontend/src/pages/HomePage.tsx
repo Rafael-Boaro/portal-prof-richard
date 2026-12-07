@@ -97,7 +97,7 @@ export const HomePage: React.FC = () => {
       {/* 2. Vitrine Principal de Livros (Destaques em Carrossel Mobile + Grade Editorial) */}
       <section
         id="vitrine-livros"
-        className="py-6 sm:py-12 bg-brand-paper dark:bg-brand-ink border-b border-brand-border dark:border-[#2C4568]"
+        className="py-6 sm:py-12 bg-brand-paper dark:bg-brand-ink border-b border-brand-border dark:border-[#2C4568] overflow-x-clip"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -124,11 +124,11 @@ export const HomePage: React.FC = () => {
 
           {/* Destaques: Carrossel com snap no celular (1ª dobra!) + Grade no desktop */}
           {loading ? (
-            <div className="flex overflow-x-auto gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-4">
+            <div className="no-scrollbar flex overflow-x-auto gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0">
               {[1, 2, 3, 4].map((n) => (
                 <div
                   key={n}
-                  className="min-w-[70vw] sm:min-w-0 rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-4 space-y-3"
+                  className="w-[78vw] max-w-[270px] sm:w-auto sm:max-w-none shrink-0 rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-4 space-y-3"
                 >
                   <div className="aspect-[3/4] rounded-xl bg-brand-paperDim dark:bg-brand-ink animate-pulse" />
                   <div className="h-5 w-4/5 rounded bg-brand-paperDim dark:bg-brand-ink animate-pulse" />
@@ -146,7 +146,7 @@ export const HomePage: React.FC = () => {
                 {highlightedBooks.map((book, idx) => (
                   <div
                     key={book.id}
-                    className="min-w-[76vw] max-w-[265px] sm:min-w-0 sm:max-w-none snap-start shrink-0"
+                    className="w-[78vw] max-w-[270px] sm:w-auto sm:max-w-none snap-start shrink-0"
                   >
                     <BookCard
                       book={book}
@@ -162,20 +162,20 @@ export const HomePage: React.FC = () => {
               {/* Demais Obras da Coleção */}
               {otherBooks.length > 0 && (
                 <div className="pt-6 border-t border-brand-border dark:border-[#2C4568] space-y-5">
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
                     <h3 className="font-serif text-lg sm:text-2xl font-bold text-brand-navy dark:text-brand-paper flex items-center gap-2">
-                      <BookOpen className="w-5 h-5 text-brand-royal dark:text-brand-goldBright" />
-                      Mais títulos da coleção autoral
+                      <BookOpen className="w-5 h-5 text-brand-royal dark:text-brand-goldBright shrink-0" />
+                      <span>Mais títulos da coleção autoral</span>
                     </h3>
                     <Link
                       to="/livros"
-                      className="text-xs sm:text-sm font-bold text-brand-royal dark:text-brand-goldBright hover:underline"
+                      className="text-xs sm:text-sm font-bold text-brand-royal dark:text-brand-goldBright hover:underline self-start sm:self-auto shrink-0"
                     >
                       Filtrar por tema →
                     </Link>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                     {visibleOtherBooks.map((book) => (
                       <BookCard
                         key={book.id}
@@ -188,20 +188,20 @@ export const HomePage: React.FC = () => {
                   </div>
 
                   {otherBooks.length > 4 && !showAllBooksInHome && (
-                    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 pt-2">
                       <button
                         type="button"
                         onClick={() => setShowAllBooksInHome(true)}
-                        className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-ivory dark:bg-brand-slate hover:border-brand-gold text-xs sm:text-sm font-bold text-brand-navy dark:text-brand-paper transition-colors"
+                        className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-ivory dark:bg-brand-slate hover:border-brand-gold text-xs sm:text-sm font-bold text-brand-navy dark:text-brand-paper transition-colors"
                       >
                         Exibir todas as {livros.length} obras aqui
                       </button>
                       <Link
                         to="/livros"
-                        className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-goldBright text-brand-navy text-xs sm:text-sm font-extrabold transition-colors"
+                        className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-goldBright text-brand-navy text-xs sm:text-sm font-extrabold transition-colors"
                       >
                         Ir para a Livraria Completa
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="w-4 h-4 shrink-0" />
                       </Link>
                     </div>
                   )}
@@ -246,41 +246,41 @@ export const HomePage: React.FC = () => {
                   <strong className="text-brand-paper">UNIP</strong>. Cada livro nasce da prática real preparando estudantes para a Prova Paulista, vestibulares e cursos de exatas.
                 </p>
 
-                <div className="mt-4 flex flex-wrap items-center gap-3">
+                <div className="mt-4 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                   <Link
                     to="/livros"
-                    className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldBright text-brand-navy font-extrabold text-xs sm:text-sm transition-colors"
+                    className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldBright text-brand-navy font-extrabold text-xs sm:text-sm transition-colors"
                   >
-                    <BookOpen className="w-4 h-4" />
+                    <BookOpen className="w-4 h-4 shrink-0" />
                     Explorar livros do autor
                   </Link>
                   <Link
                     to="/sobre"
-                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-brand-gold/40 hover:border-brand-goldBright text-xs sm:text-sm font-semibold text-brand-paper transition-colors"
+                    className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-brand-gold/40 hover:border-brand-goldBright text-xs sm:text-sm font-semibold text-brand-paper transition-colors"
                   >
-                    <GraduationCap className="w-4 h-4 text-brand-goldBright" />
+                    <GraduationCap className="w-4 h-4 text-brand-goldBright shrink-0" />
                     Trajetória acadêmica
                   </Link>
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
-              <div className="rounded-2xl bg-[#182F50] dark:bg-brand-ink border border-brand-gold/30 p-3 sm:p-4 text-center">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 min-w-0">
+              <div className="min-w-0 rounded-2xl bg-[#182F50] dark:bg-brand-ink border border-brand-gold/30 p-2.5 sm:p-4 text-center flex flex-col justify-center">
                 <p className="font-mono text-xl sm:text-3xl font-bold text-brand-goldBright">
                   {stats.livros > 0 ? stats.livros : '—'}
                 </p>
-                <p className="text-[11px] sm:text-xs text-brand-blueMuted mt-1">Livros</p>
+                <p className="text-[11px] sm:text-xs text-brand-blueMuted mt-1 leading-tight">Livros</p>
               </div>
-              <div className="rounded-2xl bg-[#182F50] dark:bg-brand-ink border border-[#2C4568] p-3 sm:p-4 text-center">
+              <div className="min-w-0 rounded-2xl bg-[#182F50] dark:bg-brand-ink border border-[#2C4568] p-2.5 sm:p-4 text-center flex flex-col justify-center">
                 <p className="font-mono text-xl sm:text-3xl font-bold text-[#95B9DF]">
                   {stats.pdfs > 0 ? stats.pdfs : '—'}
                 </p>
-                <p className="text-[11px] sm:text-xs text-brand-blueMuted mt-1">PDFs grátis</p>
+                <p className="text-[11px] sm:text-xs text-brand-blueMuted mt-1 leading-tight">PDFs grátis</p>
               </div>
-              <div className="rounded-2xl bg-[#182F50] dark:bg-brand-ink border border-[#2C4568] p-3 sm:p-4 text-center">
+              <div className="min-w-0 rounded-2xl bg-[#182F50] dark:bg-brand-ink border border-[#2C4568] p-2.5 sm:p-4 text-center flex flex-col justify-center">
                 <p className="font-mono text-xl sm:text-3xl font-bold text-[#8EC9B1]">2001</p>
-                <p className="text-[11px] sm:text-xs text-brand-blueMuted mt-1">Desde</p>
+                <p className="text-[11px] sm:text-xs text-brand-blueMuted mt-1 leading-tight">Desde</p>
               </div>
             </div>
           </div>
@@ -288,7 +288,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 4. Materiais Gratuitos em PDF por Série (atração de tráfego estudantil) */}
-      <section className="py-14 sm:py-18 bg-brand-paper dark:bg-brand-ink">
+      <section className="py-12 sm:py-16 bg-brand-paper dark:bg-brand-ink">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
@@ -312,7 +312,7 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[1, 2, 3].map((serie) => {
               const summary = seriesSummary.find((s) => s.serie === serie);
               const meta = SERIE_DESCRIPTIONS[serie];
@@ -320,7 +320,9 @@ export const HomePage: React.FC = () => {
                 <Link
                   key={serie}
                   to={`/ensino-medio?serie=${serie}`}
-                  className="group rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-6 shadow-sm hover:shadow-editorial hover:border-brand-royal dark:hover:border-brand-goldBright transition-all flex flex-col"
+                  className={`group rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-5 sm:p-6 shadow-sm hover:shadow-editorial hover:border-brand-royal dark:hover:border-brand-goldBright transition-all flex flex-col ${
+                    serie === 3 ? 'sm:col-span-2 lg:col-span-1' : ''
+                  }`}
                 >
                   <div className="flex items-center justify-between mb-4">
                     <span className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-brand-navy text-brand-goldBright font-serif text-lg font-bold group-hover:scale-105 transition-transform">
@@ -343,7 +345,7 @@ export const HomePage: React.FC = () => {
                     {meta.topics}
                   </p>
 
-                  <div className="mt-5 pt-3.5 border-t border-brand-border dark:border-[#2C4568] flex items-center justify-between text-xs text-[#5B6475] dark:text-brand-blueMuted">
+                  <div className="mt-5 pt-3.5 border-t border-brand-border dark:border-[#2C4568] flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B6475] dark:text-brand-blueMuted">
                     <span>
                       {summary
                         ? `${summary.listas} listas • ${summary.teoricos} teóricos`

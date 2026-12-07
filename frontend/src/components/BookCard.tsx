@@ -54,9 +54,9 @@ export const BookCard: React.FC<BookCardProps> = ({
             />
           </div>
 
-          <div className="absolute top-5 left-5 right-5 z-20 flex items-start justify-between gap-1.5 pointer-events-none">
+          <div className="absolute top-4 left-4 right-4 sm:top-5 sm:left-5 sm:right-5 z-20 flex flex-wrap items-start justify-between gap-1.5 pointer-events-none">
             {tag ? (
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-brand-navy/95 text-brand-paper border border-brand-gold/45 shadow-sm backdrop-blur-sm truncate max-w-[75%]">
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-brand-navy/95 text-brand-paper border border-brand-gold/45 shadow-sm backdrop-blur-sm truncate max-w-full">
                 {tag}
               </span>
             ) : (
@@ -75,19 +75,19 @@ export const BookCard: React.FC<BookCardProps> = ({
           </div>
         </div>
 
-        <div className="px-4 pt-3.5 pb-3 flex flex-col flex-1 w-full">
-          <h3 className="font-serif font-bold text-[15px] sm:text-base text-brand-navy dark:text-brand-paper leading-snug line-clamp-2 group-hover:text-brand-royal dark:group-hover:text-brand-goldBright transition-colors">
+        <div className="px-3.5 sm:px-4 pt-3.5 pb-3 flex flex-col flex-1 w-full min-w-0">
+          <h3 className="font-serif font-bold text-[15px] sm:text-base text-brand-navy dark:text-brand-paper leading-snug line-clamp-2 break-words group-hover:text-brand-royal dark:group-hover:text-brand-goldBright transition-colors">
             {book.titulo}
           </h3>
           {book.descricao && (
-            <p className="mt-1.5 text-xs text-[#4C5667] dark:text-[#C5D1E0] leading-relaxed line-clamp-1">
+            <p className="mt-1.5 text-xs text-[#4C5667] dark:text-[#C5D1E0] leading-relaxed line-clamp-1 break-words">
               {book.descricao}
             </p>
           )}
         </div>
       </button>
 
-      <div className="px-4 pb-4 pt-2 mt-auto flex items-center gap-2">
+      <div className="px-3.5 sm:px-4 pb-4 pt-2 mt-auto flex items-center gap-2 min-w-0">
         {primaryLink ? (
           <>
             <a
@@ -97,7 +97,7 @@ export const BookCard: React.FC<BookCardProps> = ({
               onClick={() =>
                 portalApi.trackPurchaseClick(book.id, primaryLink.store, trackingOrigin)
               }
-              className="min-h-[44px] flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldBright text-brand-navy font-extrabold text-xs shadow-sm transition-colors"
+              className="min-h-[44px] min-w-0 flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldBright text-brand-navy font-extrabold text-xs shadow-sm transition-colors"
             >
               <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">{primaryButtonText}</span>

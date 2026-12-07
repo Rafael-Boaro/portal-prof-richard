@@ -10,6 +10,17 @@
     max-width: 100%;
   }
 
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.001ms !important;
@@ -36,19 +47,14 @@
 
 .chalk-underline {
   position: relative;
-  display: inline-block;
-}
-.chalk-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -6px;
-  height: 10px;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-bottom: 4px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 45 2, 95 13, 150 6 S 250 3, 298 8' stroke='%23D9AE4E' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-size: 100% 100%;
-  pointer-events: none;
+  background-position: 0 100%;
+  background-size: 100% 9px;
 }
 
 /* Cartão 3D Flip da Matemágica */
@@ -67,6 +73,7 @@
 }
 
 /* Conteúdo rico sanitizado */
+.prose-portal { overflow-wrap: anywhere; word-break: break-word; }
 .prose-portal p { margin-bottom: 0.85rem; line-height: 1.75; }
 .prose-portal h2 { font-family: 'Fraunces', serif; font-size: 1.45rem; font-weight: 700; margin: 1.4rem 0 0.6rem; }
 .prose-portal h3 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 600; margin: 1.1rem 0 0.5rem; }

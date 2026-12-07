@@ -40,10 +40,10 @@ export const MagicSimulator: React.FC = () => {
 
   return (
     <div className="rounded-3xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] shadow-editorial overflow-hidden">
-      <div className="bg-brand-navy dark:bg-brand-ink px-6 py-4 border-b border-brand-gold/25 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 text-brand-paper">
-          <Calculator className="w-5 h-5 text-brand-goldBright" />
-          <h2 className="font-serif text-lg font-bold">Laboratório Interativo de Matemágicas</h2>
+      <div className="bg-brand-navy dark:bg-brand-ink px-4 sm:px-6 py-4 border-b border-brand-gold/25 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 text-brand-paper min-w-0">
+          <Calculator className="w-5 h-5 text-brand-goldBright shrink-0" />
+          <h2 className="font-serif text-base sm:text-lg font-bold leading-snug">Laboratório Interativo de Matemágicas</h2>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {[
@@ -67,9 +67,9 @@ export const MagicSimulator: React.FC = () => {
         </div>
       </div>
 
-      <div className="p-6 sm:p-8">
+      <div className="p-4 sm:p-8">
         {simMode === '1089' && (
-          <div className="grid md:grid-cols-[240px,1fr] gap-6 items-center">
+          <div className="grid md:grid-cols-[240px,1fr] gap-5 sm:gap-6 items-center">
             <div>
               <label htmlFor="sim-1089" className="block text-xs font-bold uppercase tracking-wider text-[#5B6475] dark:text-brand-blueMuted mb-2">
                 Escolha 3 dígitos (1º ≠ 3º)
@@ -83,7 +83,7 @@ export const MagicSimulator: React.FC = () => {
                 className="w-full px-4 py-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink font-mono text-2xl font-bold text-center text-brand-navy dark:text-brand-paper"
               />
             </div>
-            <div className="rounded-2xl bg-brand-paper dark:bg-brand-ink border border-brand-border dark:border-[#2C4568] p-5">
+            <div className="min-w-0 rounded-2xl bg-brand-paper dark:bg-brand-ink border border-brand-border dark:border-[#2C4568] p-4 sm:p-5 break-words">
               {sim1089Result.valid ? (
                 <ol className="space-y-2 text-sm text-brand-navy dark:text-brand-paper font-mono">
                   <li>
@@ -125,7 +125,7 @@ export const MagicSimulator: React.FC = () => {
                 className="w-full px-4 py-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink font-mono text-2xl font-bold text-center text-brand-navy dark:text-brand-paper"
               />
             </div>
-            <div className="rounded-2xl bg-brand-paper dark:bg-brand-ink border border-brand-border dark:border-[#2C4568] p-5 font-mono text-sm space-y-1.5 text-brand-navy dark:text-brand-paper">
+            <div className="min-w-0 rounded-2xl bg-brand-paper dark:bg-brand-ink border border-brand-border dark:border-[#2C4568] p-4 sm:p-5 font-mono text-sm space-y-1.5 text-brand-navy dark:text-brand-paper break-words">
               <p>1. Multiplique por 2 → <strong>{sim5Step1}</strong></p>
               <p>2. Some 10 → <strong>{sim5Step2}</strong></p>
               <p>3. Divida por 2 → <strong>{sim5Step3}</strong></p>
@@ -155,7 +155,7 @@ export const MagicSimulator: React.FC = () => {
                 className="w-full px-4 py-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink font-mono text-2xl font-bold text-center text-brand-navy dark:text-brand-paper"
               />
             </div>
-            <div className="rounded-2xl bg-brand-paper dark:bg-brand-ink border border-brand-border dark:border-[#2C4568] p-5 font-mono text-sm space-y-2 text-brand-navy dark:text-brand-paper">
+            <div className="min-w-0 rounded-2xl bg-brand-paper dark:bg-brand-ink border border-brand-border dark:border-[#2C4568] p-4 sm:p-5 font-mono text-sm space-y-2 text-brand-navy dark:text-brand-paper break-words">
               <p>
                 1. Separe os dígitos: <strong>{d1}</strong> [ _ ] <strong>{d2}</strong>
               </p>

@@ -493,7 +493,7 @@ export const AssistenteWidget: React.FC<AssistenteWidgetProps> = ({ onPreviewPdf
                   className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                 >
                   <div
-                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed break-words ${
                       msg.sender === 'user'
                         ? 'bg-brand-navy dark:bg-brand-gold text-[#F8F5EE] dark:text-brand-navy rounded-br-sm font-medium'
                         : 'bg-brand-ivory dark:bg-brand-ink text-brand-navy dark:text-brand-paper border border-brand-border dark:border-[#2C4568] rounded-bl-sm'

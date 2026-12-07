@@ -213,7 +213,7 @@ export const BookShowcasePanel: React.FC<BookShowcasePanelProps> = ({
 
           <h2
             id="book-detail-title"
-            className="font-serif text-2xl sm:text-3xl font-bold text-brand-navy dark:text-brand-paper leading-tight"
+            className="font-serif text-xl sm:text-3xl font-bold text-brand-navy dark:text-brand-paper leading-tight break-words"
           >
             {book.titulo}
           </h2>
@@ -230,7 +230,7 @@ export const BookShowcasePanel: React.FC<BookShowcasePanelProps> = ({
 
           {/* Lojas onde comprar — posicionadas logo acima/junto à sinopse para conversão imediata */}
           <div className="mt-5 p-4 sm:p-5 rounded-2xl bg-brand-paper dark:bg-brand-ink border border-brand-gold/40 shadow-sm">
-            <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <p className="text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-brand-goldBright flex items-center gap-1.5">
                 <ShoppingBag className="w-4 h-4 text-brand-goldDeep dark:text-brand-goldBright" />
                 {purchaseLinks.length > 0
@@ -322,7 +322,7 @@ export const BookShowcasePanel: React.FC<BookShowcasePanelProps> = ({
           )}
 
           {/* Sinopse e Conteúdo Rico Sanitizado */}
-          <div className="mt-5 space-y-3 text-sm sm:text-[15px] text-[#2F3A4A] dark:text-[#D5DEE9] leading-relaxed">
+          <div className="mt-5 space-y-3 text-sm sm:text-[15px] text-[#2F3A4A] dark:text-[#D5DEE9] leading-relaxed break-words">
             {book.descricao && <p>{book.descricao}</p>}
 
             {book.conteudo &&
@@ -355,7 +355,7 @@ export const BookShowcasePanel: React.FC<BookShowcasePanelProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateNeighbor(anterior.slug)}
-                className="min-h-[48px] flex items-center gap-3 p-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink hover:border-brand-gold text-left transition-colors"
+                className="min-h-[48px] w-full min-w-0 flex items-center gap-3 p-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink hover:border-brand-gold text-left transition-colors overflow-hidden"
               >
                 <ArrowLeft className="w-4 h-4 text-brand-goldDeep dark:text-brand-goldBright shrink-0" />
                 <div className="min-w-0">
@@ -370,7 +370,7 @@ export const BookShowcasePanel: React.FC<BookShowcasePanelProps> = ({
             ) : (
               <Link
                 to={getBookCanonicalPath(anterior.slug)}
-                className="min-h-[48px] flex items-center gap-3 p-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink hover:border-brand-gold text-left transition-colors"
+                className="min-h-[48px] w-full min-w-0 flex items-center gap-3 p-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink hover:border-brand-gold text-left transition-colors overflow-hidden"
               >
                 <ArrowLeft className="w-4 h-4 text-brand-goldDeep dark:text-brand-goldBright shrink-0" />
                 <div className="min-w-0">
@@ -392,7 +392,7 @@ export const BookShowcasePanel: React.FC<BookShowcasePanelProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateNeighbor(proximo.slug)}
-                className="min-h-[48px] flex items-center justify-end gap-3 p-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink hover:border-brand-gold text-right transition-colors"
+                className="min-h-[48px] w-full min-w-0 flex items-center justify-end gap-3 p-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink hover:border-brand-gold text-right transition-colors overflow-hidden"
               >
                 <div className="min-w-0">
                   <span className="block text-[11px] uppercase tracking-wider text-[#5B6475] dark:text-brand-blueMuted">
@@ -407,7 +407,7 @@ export const BookShowcasePanel: React.FC<BookShowcasePanelProps> = ({
             ) : (
               <Link
                 to={getBookCanonicalPath(proximo.slug)}
-                className="min-h-[48px] flex items-center justify-end gap-3 p-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink hover:border-brand-gold text-right transition-colors"
+                className="min-h-[48px] w-full min-w-0 flex items-center justify-end gap-3 p-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink hover:border-brand-gold text-right transition-colors overflow-hidden"
               >
                 <div className="min-w-0">
                   <span className="block text-[11px] uppercase tracking-wider text-[#5B6475] dark:text-brand-blueMuted">

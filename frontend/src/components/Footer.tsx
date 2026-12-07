@@ -97,7 +97,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#28436A] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9DB3CF]">
+        <div className="mt-10 sm:mt-12 pt-6 border-t border-[#28436A] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-[#9DB3CF] text-center sm:text-left">
           <p>&copy; {year} Professor Richard. Todos os direitos reservados.</p>
           <p className="text-center">
             Projeto educacional originado na Etec Prof. Rodolpho José Del Guerra
@@ -105,7 +105,7 @@ export const Footer: React.FC = () => {
           <Link
             to={`/${ADMIN_SLUG}`}
             aria-label="Acervo editorial"
-            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-[#88A0C0]/65 hover:text-brand-goldBright focus-visible:text-brand-goldBright transition-colors"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-[#88A0C0]/65 hover:text-brand-goldBright focus-visible:text-brand-goldBright transition-colors shrink-0"
           >
             <BookOpen className="w-4 h-4" />
           </Link>

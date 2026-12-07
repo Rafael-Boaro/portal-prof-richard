@@ -112,8 +112,8 @@ export const LivrosPage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Seção Mais Vendidos / Destaques (controlada por destaque e ordem no Admin) */}
           {!loading && !isFiltering && featuredBooks.length > 0 && (
-            <div className="rounded-3xl bg-brand-paperDim/65 dark:bg-brand-slate/60 border border-brand-gold/35 p-5 sm:p-7">
-              <div className="flex items-center justify-between gap-3 mb-5">
+            <div className="rounded-3xl bg-brand-paperDim/65 dark:bg-brand-slate/60 border border-brand-gold/35 p-4 sm:p-7 overflow-x-clip">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div>
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-brand-goldDeep dark:text-brand-goldBright">
                     <Sparkles className="w-3.5 h-3.5" />
@@ -125,11 +125,11 @@ export const LivrosPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-1 px-1 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0">
+              <div className="no-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0">
                 {featuredBooks.map((book, idx) => (
                   <div
                     key={book.id}
-                    className="min-w-[74vw] max-w-[290px] sm:min-w-0 sm:max-w-none snap-start shrink-0"
+                    className="w-[78vw] max-w-[270px] sm:w-auto sm:max-w-none snap-start shrink-0"
                   >
                     <BookCard
                       book={book}
@@ -147,7 +147,7 @@ export const LivrosPage: React.FC = () => {
           {/* Barra de Filtros por Tags Reais do Banco + Busca */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div
-              className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
+              className="no-scrollbar min-w-0 flex-1 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
               role="group"
               aria-label="Filtrar livros por tema"
             >

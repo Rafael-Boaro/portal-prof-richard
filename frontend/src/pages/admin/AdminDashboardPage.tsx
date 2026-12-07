@@ -171,14 +171,14 @@ export const AdminDashboardPage: React.FC = () => {
           <div
             role="group"
             aria-label="Selecionar período das estatísticas"
-            className="inline-flex rounded-xl bg-slate-900 border border-slate-800 p-1"
+            className="inline-flex max-w-full overflow-x-auto no-scrollbar rounded-xl bg-slate-900 border border-slate-800 p-1"
           >
             {PERIOD_OPTIONS.map((opt) => (
               <button
                 key={opt.days}
                 type="button"
                 onClick={() => setDays(opt.days)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
                   days === opt.days
                     ? 'bg-sky-500 text-slate-950 font-bold'
                     : 'text-slate-300 hover:text-white'
@@ -219,7 +219,7 @@ export const AdminDashboardPage: React.FC = () => {
       </div>
 
       {/* KPIs de Audiência e Conversão */}
-      <div className="grid sm:grid-cols-2 xl:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
         {loading ? (
           [1, 2, 3, 4, 5].map((n) => (
             <div key={n} className="h-32 rounded-2xl bg-slate-900 border border-slate-800 animate-pulse" />
@@ -384,22 +384,22 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           <div className="mt-6 pt-4 border-t border-slate-800 grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-xl bg-slate-950 p-2.5">
+            <div className="min-w-0 rounded-xl bg-slate-950 p-2 sm:p-2.5">
               <p className="font-mono text-sm font-bold text-sky-400">{stats.posts_publicados}</p>
-              <p className="text-[10px] text-slate-500">Posts</p>
+              <p className="text-[10px] text-slate-500 leading-tight mt-0.5">Posts</p>
             </div>
-            <div className="rounded-xl bg-slate-950 p-2.5">
-              <p className="font-mono text-sm font-bold text-emerald-400">
+            <div className="min-w-0 rounded-xl bg-slate-950 p-2 sm:p-2.5">
+              <p className="font-mono text-sm font-bold text-emerald-400 truncate">
                 {stats.downloads_total.toLocaleString('pt-BR')}
               </p>
-              <p className="text-[10px] text-slate-500">PDFs baixados</p>
+              <p className="text-[10px] text-slate-500 leading-tight mt-0.5">PDFs baixados</p>
             </div>
             <Link
               to={`/${ADMIN_SLUG}/mensagens`}
-              className="rounded-xl bg-slate-950 hover:bg-slate-800/80 p-2.5 transition-colors"
+              className="min-w-0 rounded-xl bg-slate-950 hover:bg-slate-800/80 p-2 sm:p-2.5 transition-colors"
             >
               <p className="font-mono text-sm font-bold text-rose-300">{stats.mensagens_nao_lidas}</p>
-              <p className="text-[10px] text-slate-500">Mensagens</p>
+              <p className="text-[10px] text-slate-500 leading-tight mt-0.5">Mensagens</p>
             </Link>
           </div>
         </div>
@@ -407,7 +407,7 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* Tabela Ordenável de Livros (Aberturas, Cliques e Taxa de Conversão) */}
       <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-amber-400" />
             <h2 className="font-bold text-base text-white">Desempenho por Livro</h2>

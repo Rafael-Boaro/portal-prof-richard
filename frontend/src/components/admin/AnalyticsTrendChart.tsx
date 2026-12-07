@@ -82,7 +82,7 @@ export const AnalyticsTrendChart: React.FC<AnalyticsTrendChartProps> = ({ data }
             viewBox={`0 0 ${width} ${height}`}
             role="img"
             aria-label="Gráfico diário de visitantes únicos e visualizações de página"
-            className="w-full h-auto min-w-[460px]"
+            className="w-full h-auto"
           >
             {/* Linhas horizontais de grade */}
             {[0, 0.5, 1].map((frac) => {

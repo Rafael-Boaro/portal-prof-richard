@@ -181,7 +181,7 @@ export const MaterialDetalhePage: React.FC = () => {
 
       <section className="py-8 sm:py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <article className="rounded-3xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-6 sm:p-8 shadow-editorial space-y-6">
+          <article className="rounded-3xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-5 sm:p-8 shadow-editorial space-y-6">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-goldSoft text-brand-goldDeep dark:bg-brand-ink dark:text-brand-goldBright">
                 <FileText className="w-3.5 h-3.5" />
@@ -199,34 +199,34 @@ export const MaterialDetalhePage: React.FC = () => {
               </span>
             </div>
 
-            <div>
-              <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-navy dark:text-brand-paper leading-tight">
+            <div className="min-w-0">
+              <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-navy dark:text-brand-paper leading-tight break-words">
                 {material.nome}
               </h1>
-              <p className="mt-3 text-sm sm:text-base text-[#364152] dark:text-[#D5DEE9] leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-[#364152] dark:text-[#D5DEE9] leading-relaxed break-words">
                 {material.descricao ||
                   `Material pedagógico gratuito de ${material.categoria_nome || 'Matemática e Física'} elaborado pelo Prof. Me. Richard.`}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
               <a
                 href={material.download_url}
                 onClick={() =>
                   setMaterial((prev) => (prev ? { ...prev, downloads: prev.downloads + 1 } : prev))
                 }
-                className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-gold hover:bg-brand-goldBright text-brand-navy font-extrabold text-sm shadow-sm transition-colors"
+                className="min-h-[48px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-gold hover:bg-brand-goldBright text-brand-navy font-extrabold text-sm shadow-sm transition-colors"
               >
-                <Download className="w-4 h-4" />
+                <Download className="w-4 h-4 shrink-0" />
                 Baixar PDF gratuito
               </a>
 
               <button
                 type="button"
                 onClick={() => openPdfPreview(material)}
-                className="min-h-[48px] inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink hover:border-brand-royal dark:hover:border-brand-goldBright text-brand-navy dark:text-brand-paper font-bold text-sm transition-colors"
+                className="min-h-[48px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink hover:border-brand-royal dark:hover:border-brand-goldBright text-brand-navy dark:text-brand-paper font-bold text-sm transition-colors"
               >
-                <Eye className="w-4 h-4 text-brand-royal dark:text-brand-goldBright" />
+                <Eye className="w-4 h-4 text-brand-royal dark:text-brand-goldBright shrink-0" />
                 Visualizar no navegador
               </button>
             </div>

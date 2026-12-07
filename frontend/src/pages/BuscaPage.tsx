@@ -126,11 +126,11 @@ export const BuscaPage: React.FC = () => {
             </div>
           ) : (
             <div className="space-y-10">
-              <div className="flex items-center justify-between border-b border-brand-border dark:border-[#2C4568] pb-3">
-                <h2 className="font-serif text-xl font-bold text-brand-navy dark:text-brand-paper">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-brand-border dark:border-[#2C4568] pb-3">
+                <h2 className="font-serif text-lg sm:text-xl font-bold text-brand-navy dark:text-brand-paper break-words min-w-0">
                   Resultados para &ldquo;{activeQuery}&rdquo;
                 </h2>
-                <span className="text-xs font-mono text-[#5B6475] dark:text-brand-blueMuted">
+                <span className="text-xs font-mono text-[#5B6475] dark:text-brand-blueMuted shrink-0">
                   {total} {total === 1 ? 'item encontrado' : 'itens encontrados'}
                 </span>
               </div>
@@ -170,11 +170,11 @@ export const BuscaPage: React.FC = () => {
                           key={a.id}
                           className="rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                         >
-                          <div>
-                            <p className="font-semibold text-sm sm:text-base text-brand-navy dark:text-brand-paper">
+                          <div className="min-w-0">
+                            <p className="font-semibold text-sm sm:text-base text-brand-navy dark:text-brand-paper break-words">
                               {a.nome}
                             </p>
-                            <p className="text-xs text-[#5B6475] dark:text-brand-blueMuted mt-0.5">
+                            <p className="text-xs text-[#5B6475] dark:text-brand-blueMuted mt-0.5 break-words">
                               {a.categoria_nome || 'Geral'}
                               {a.categoria_serie ? ` • ${a.categoria_serie}º Ano` : ''}
                               {` • ${
@@ -187,20 +187,20 @@ export const BuscaPage: React.FC = () => {
                               {` • ${formatBytes(a.tamanho)}`}
                             </p>
                           </div>
-                          <div className="flex items-center gap-2 shrink-0">
+                          <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0 w-full sm:w-auto">
                             <button
                               type="button"
                               onClick={() => openPdfPreview(a)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-brand-border dark:border-[#2C4568] text-brand-navy dark:text-brand-paper hover:border-brand-royal"
+                              className="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-brand-border dark:border-[#2C4568] text-brand-navy dark:text-brand-paper hover:border-brand-royal"
                             >
-                              <Eye className="w-3.5 h-3.5" />
+                              <Eye className="w-3.5 h-3.5 shrink-0" />
                               Visualizar
                             </button>
                             <a
                               href={a.download_url}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-gold hover:bg-brand-goldBright text-brand-navy"
+                              className="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-gold hover:bg-brand-goldBright text-brand-navy"
                             >
-                              <Download className="w-3.5 h-3.5" />
+                              <Download className="w-3.5 h-3.5 shrink-0" />
                               Baixar
                             </a>
                           </div>

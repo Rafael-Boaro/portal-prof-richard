@@ -58,7 +58,7 @@ export const PrivacidadePage: React.FC = () => {
             })}
           </div>
 
-          <article className="rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-6 sm:p-8 space-y-5 text-sm text-[#364152] dark:text-[#D5DEE9] leading-relaxed">
+          <article className="rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-5 sm:p-8 space-y-5 text-sm text-[#364152] dark:text-[#D5DEE9] leading-relaxed break-words">
             <div>
               <h2 className="font-serif text-xl font-bold text-brand-navy dark:text-brand-paper mb-2">
                 1. Medição anônima de visitas e livros
@@ -109,7 +109,7 @@ export const PrivacidadePage: React.FC = () => {
                 Para esclarecimentos sobre privacidade ou para solicitar a remoção de uma mensagem enviada pelo formulário de contato, escreva para{' '}
                 <a
                   href="mailto:didaticamaxima@gmail.com"
-                  className="text-brand-royal dark:text-brand-goldBright underline font-medium"
+                  className="text-brand-royal dark:text-brand-goldBright underline font-medium break-all"
                 >
                   didaticamaxima@gmail.com
                 </a>

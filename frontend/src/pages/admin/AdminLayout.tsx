@@ -79,7 +79,7 @@ export const AdminLayout: React.FC = () => {
         <button
           type="button"
           onClick={() => setSidebarOpen(false)}
-          className="lg:hidden p-1 text-slate-400 hover:text-white"
+          className="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
           aria-label="Fechar barra lateral"
         >
           <X className="w-5 h-5" />
@@ -146,17 +146,17 @@ export const AdminLayout: React.FC = () => {
 
       {/* Main */}
       <div className="flex-1 flex flex-col min-w-0 overflow-x-clip">
-        <header className="lg:hidden h-14 px-4 border-b border-slate-800 bg-slate-900 flex items-center justify-between">
+        <header className="lg:hidden h-14 px-3 sm:px-4 border-b border-slate-800 bg-slate-900 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setSidebarOpen(true)}
-            className="p-2 rounded-lg text-slate-300 hover:bg-slate-800"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-slate-300 hover:bg-slate-800 shrink-0"
             aria-label="Abrir menu"
           >
             <Menu className="w-5 h-5" />
           </button>
-          <span className="font-serif font-semibold text-white">Gestão do Acervo</span>
-          <span className="text-xs text-slate-400 truncate max-w-[100px]">{admin.nome}</span>
+          <span className="font-serif font-semibold text-white truncate">Gestão do Acervo</span>
+          <span className="text-xs text-slate-400 truncate max-w-[96px] shrink-0">{admin.nome}</span>
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">

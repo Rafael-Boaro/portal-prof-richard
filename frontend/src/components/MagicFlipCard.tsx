@@ -57,20 +57,20 @@ export const MagicFlipCard: React.FC = () => {
         aria-label="Virar cartão de matemágica"
       >
         <div
-          className={`relative w-full aspect-[4/4.6] transition-transform duration-700 preserve-3d ${
+          className={`relative w-full min-h-[340px] sm:min-h-[385px] transition-transform duration-700 preserve-3d ${
             flipped ? 'rotate-y-180' : ''
           }`}
         >
-          <div className="absolute inset-0 backface-hidden rounded-3xl bg-brand-ivory text-brand-navy p-7 flex flex-col justify-between shadow-2xl border-2 border-brand-gold/50">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-royal">
-                <Sparkles className="w-3.5 h-3.5 text-brand-goldDeep" />
-                {trick.badge}
+          <div className="absolute inset-0 backface-hidden rounded-3xl bg-brand-ivory text-brand-navy p-5 sm:p-7 flex flex-col justify-between gap-4 shadow-2xl border-2 border-brand-gold/50">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-royal min-w-0 truncate">
+                <Sparkles className="w-3.5 h-3.5 text-brand-goldDeep shrink-0" />
+                <span className="truncate">{trick.badge}</span>
               </span>
               <button
                 type="button"
                 onClick={nextTrick}
-                className="p-1.5 rounded-full bg-brand-paperDim hover:bg-brand-goldSoft text-brand-navy transition-colors"
+                className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full bg-brand-paperDim hover:bg-brand-goldSoft text-brand-navy transition-colors shrink-0"
                 title="Trocar matemágica"
                 aria-label="Trocar matemágica"
               >
@@ -78,23 +78,23 @@ export const MagicFlipCard: React.FC = () => {
               </button>
             </div>
 
-            <p className="font-serif text-2xl leading-snug text-brand-navy">{trick.front}</p>
+            <p className="font-serif text-xl sm:text-2xl leading-snug text-brand-navy break-words">{trick.front}</p>
 
-            <div className="flex items-center justify-between text-xs text-[#5B6475] pt-3 border-t border-brand-border">
-              <span>{trick.hint}</span>
-              <span className="font-semibold text-brand-royal">Virar →</span>
+            <div className="flex items-center justify-between gap-2 text-xs text-[#5B6475] pt-3 border-t border-brand-border">
+              <span className="min-w-0 truncate">{trick.hint}</span>
+              <span className="font-semibold text-brand-royal shrink-0">Virar →</span>
             </div>
           </div>
 
-          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-brand-slate text-brand-paper p-7 flex flex-col justify-between shadow-2xl border-2 border-brand-gold">
-            <div className="flex items-center justify-between">
+          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-brand-slate text-brand-paper p-5 sm:p-7 flex flex-col justify-between gap-4 shadow-2xl border-2 border-brand-gold">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-brand-goldBright">
                 O Segredo Algébrico
               </span>
               <button
                 type="button"
                 onClick={nextTrick}
-                className="p-1.5 rounded-full bg-brand-ink hover:bg-brand-navy text-brand-paper transition-colors"
+                className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full bg-brand-ink hover:bg-brand-navy text-brand-paper transition-colors shrink-0"
                 title="Próximo truque"
                 aria-label="Próximo truque"
               >
@@ -102,10 +102,10 @@ export const MagicFlipCard: React.FC = () => {
               </button>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <p className="text-sm text-brand-blueMuted mb-2">{trick.backTitle}</p>
-              <p className="font-serif text-2xl font-bold text-brand-goldBright mb-4">{trick.answer}</p>
-              <div className="rounded-xl bg-brand-ink border border-[#2C4568] px-3.5 py-2.5 font-mono text-xs text-brand-paper">
+              <p className="font-serif text-xl sm:text-2xl font-bold text-brand-goldBright mb-3 sm:mb-4 break-words">{trick.answer}</p>
+              <div className="rounded-xl bg-brand-ink border border-[#2C4568] px-3 py-2.5 font-mono text-xs text-brand-paper break-words">
                 {trick.formula}
               </div>
             </div>

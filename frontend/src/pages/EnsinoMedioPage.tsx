@@ -166,7 +166,7 @@ export const EnsinoMedioPage: React.FC = () => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSearchParams({ serie: String(s) })}
-                  className={`min-h-[44px] px-3 sm:px-5 py-2.5 sm:py-3 rounded-2xl text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-1.5 sm:gap-2.5 ${
+                  className={`min-h-[44px] px-2 sm:px-5 py-2 sm:py-3 rounded-2xl text-xs sm:text-sm font-bold transition-colors flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2.5 whitespace-nowrap ${
                     active
                       ? 'bg-brand-gold text-brand-navy shadow-sm'
                       : 'bg-[#1E3659] text-brand-paper hover:bg-[#27446E] border border-[#32517E]'
@@ -225,8 +225,8 @@ export const EnsinoMedioPage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                <div className="flex rounded-xl bg-brand-paperDim dark:bg-brand-ink p-1 text-xs font-semibold">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full lg:w-auto">
+                <div className="grid grid-cols-3 sm:inline-flex rounded-xl bg-brand-paperDim dark:bg-brand-ink p-1 text-xs font-semibold w-full sm:w-auto shrink-0">
                   {[
                     { id: 'todos', label: 'Todos' },
                     { id: 'lista', label: 'Listas' },
@@ -236,7 +236,7 @@ export const EnsinoMedioPage: React.FC = () => {
                       key={t.id}
                       type="button"
                       onClick={() => setSelectedTipo(t.id as 'todos' | 'lista' | 'teorico')}
-                      className={`px-3 py-1.5 rounded-lg transition-colors ${
+                      className={`min-h-[36px] px-3 py-1.5 rounded-lg transition-colors text-center ${
                         selectedTipo === t.id
                           ? 'bg-brand-ivory dark:bg-brand-slate text-brand-navy dark:text-brand-paper shadow-sm'
                           : 'text-[#5B6475] dark:text-brand-blueMuted'
@@ -247,7 +247,7 @@ export const EnsinoMedioPage: React.FC = () => {
                   ))}
                 </div>
 
-                <div className="relative flex-1 sm:w-56">
+                <div className="relative w-full sm:w-56">
                   <Search className="w-4 h-4 text-[#6A7385] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="search"
@@ -255,7 +255,7 @@ export const EnsinoMedioPage: React.FC = () => {
                     onChange={(e) => setKeyword(e.target.value)}
                     placeholder="Filtrar assunto..."
                     aria-label="Filtrar materiais nesta série"
-                    className="w-full pl-9 pr-3 py-2 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink text-xs sm:text-sm text-brand-navy dark:text-brand-paper focus:outline-none focus:border-brand-royal"
+                    className="w-full min-h-[40px] pl-9 pr-3 py-2 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink text-base sm:text-sm text-brand-navy dark:text-brand-paper focus:outline-none focus:border-brand-royal"
                   />
                 </div>
               </div>
@@ -311,8 +311,8 @@ export const EnsinoMedioPage: React.FC = () => {
                 const total = disc.lista.length + disc.teorico.length + disc.outro.length;
                 return (
                   <section key={disc.category_id} className="space-y-5">
-                    <div className="flex items-center justify-between border-b-2 border-brand-gold/60 pb-3">
-                      <h2 className="font-serif text-2xl font-bold text-brand-navy dark:text-brand-paper">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brand-gold/60 pb-3">
+                      <h2 className="font-serif text-xl sm:text-2xl font-bold text-brand-navy dark:text-brand-paper">
                         {disc.category_name}
                       </h2>
                       <span className="px-3 py-1 rounded-full text-xs font-semibold bg-brand-goldSoft text-brand-goldDeep dark:bg-brand-slate dark:text-brand-goldBright font-mono">

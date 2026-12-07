@@ -29,13 +29,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
 
   return (
     <header className="sticky top-0 z-40 bg-brand-navy dark:bg-brand-ink text-brand-paper border-b border-brand-gold/35 shadow-md">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
         <Link
           to="/"
-          className="flex items-center gap-2.5 group shrink-0 min-h-[44px]"
+          className="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink min-h-[44px]"
           aria-label="Portal Prof. Richard — Página inicial"
         >
-          <div className="w-9 h-9 rounded-xl bg-[#1E3659] border border-brand-gold/40 p-1 flex items-center justify-center group-hover:border-brand-goldBright transition-colors">
+          <div className="w-9 h-9 rounded-xl bg-[#1E3659] border border-brand-gold/40 p-1 flex items-center justify-center shrink-0 group-hover:border-brand-goldBright transition-colors">
             <picture className="w-full h-full flex items-center justify-center">
               {logoImg.webpSrcSet && (
                 <source type="image/webp" srcSet={logoImg.webpSrcSet} sizes="36px" />
@@ -50,24 +50,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               />
             </picture>
           </div>
-          <div className="flex flex-col leading-none">
-            <span className="font-serif font-semibold text-base sm:text-lg text-brand-paper tracking-tight">
+          <div className="flex flex-col leading-none min-w-0">
+            <span className="font-serif font-semibold text-base sm:text-lg text-brand-paper tracking-tight truncate">
               Prof. <span className="text-brand-goldBright">Richard</span>
             </span>
-            <span className="text-[10px] uppercase tracking-widest text-brand-blueMuted hidden sm:block">
+            <span className="text-[10px] uppercase tracking-widest text-brand-blueMuted hidden sm:block truncate">
               Livros &amp; Ensino Médio
             </span>
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Navegação principal">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0" aria-label="Navegação principal">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `min-h-[40px] inline-flex items-center px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${
+                `min-h-[40px] inline-flex items-center px-2.5 xl:px-3.5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                   isActive
                     ? 'bg-brand-gold text-brand-navy font-bold shadow-sm'
                     : 'text-[#F8F5EE] hover:text-white hover:bg-[#1E3659]'
@@ -79,12 +79,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <Link
             to="/livros"
-            className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-gold hover:bg-brand-goldBright text-brand-navy font-extrabold text-xs transition-colors shadow-sm"
+            className="hidden sm:inline-flex lg:hidden xl:inline-flex min-h-[40px] items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-gold hover:bg-brand-goldBright text-brand-navy font-extrabold text-xs whitespace-nowrap transition-colors shadow-sm"
           >
-            <BookOpen className="w-3.5 h-3.5" />
+            <BookOpen className="w-3.5 h-3.5 shrink-0" />
             <span>Ver livros</span>
           </Link>
 
@@ -94,7 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               setMobileOpen(false);
               onOpenSearch();
             }}
-            className="min-h-[44px] min-w-[44px] sm:min-h-[40px] flex items-center justify-center gap-2 px-3 py-1.5 rounded-full bg-[#1E3659] hover:bg-[#27446E] border border-[#32517E] text-[#F4EFE4] text-xs sm:text-sm transition-colors"
+            className="min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center gap-2 px-0 md:px-3 py-1.5 rounded-full bg-[#1E3659] hover:bg-[#27446E] border border-[#32517E] text-[#F4EFE4] text-xs sm:text-sm whitespace-nowrap transition-colors"
             aria-label="Pesquisar livros e materiais (Ctrl+K)"
           >
             <Search className="w-4 h-4 text-brand-goldBright" />

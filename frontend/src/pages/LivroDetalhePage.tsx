@@ -147,7 +147,7 @@ export const LivroDetalhePage: React.FC = () => {
           {/* Outras obras relacionadas */}
           {relacionados.length > 0 && (
             <div>
-              <div className="flex items-end justify-between gap-4 mb-6">
+              <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-widest text-brand-royal dark:text-brand-goldBright">
                     Continue explorando

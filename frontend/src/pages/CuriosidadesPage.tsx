@@ -148,13 +148,13 @@ export const CuriosidadesPage: React.FC = () => {
                         type="button"
                         onClick={() => toggleItem(item.id)}
                         aria-expanded={isOpen}
-                        className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left"
+                        className="w-full px-4 sm:px-6 py-4 flex items-center justify-between gap-3 sm:gap-4 text-left"
                       >
-                        <div className="flex items-center gap-3.5 min-w-0">
+                        <div className="flex items-center gap-3 min-w-0">
                           <span className="w-8 h-8 rounded-xl bg-brand-paperDim dark:bg-brand-ink text-brand-navy dark:text-brand-goldBright font-mono text-xs font-bold flex items-center justify-center shrink-0">
                             {String(idx + 1).padStart(2, '0')}
                           </span>
-                          <span className="font-serif text-base sm:text-lg font-semibold text-brand-navy dark:text-brand-paper">
+                          <span className="font-serif text-base sm:text-lg font-semibold text-brand-navy dark:text-brand-paper break-words">
                             {item.titulo}
                           </span>
                         </div>
@@ -166,7 +166,7 @@ export const CuriosidadesPage: React.FC = () => {
                       </button>
 
                       {isOpen && (
-                        <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink">
+                        <div className="px-4 sm:px-6 pb-5 pt-3 border-t border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink break-words">
                           {item.descricao && (
                             <p className="text-sm font-medium text-brand-royal dark:text-brand-goldBright mb-3">
                               {item.descricao}

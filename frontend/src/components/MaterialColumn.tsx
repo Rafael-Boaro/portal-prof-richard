@@ -25,7 +25,7 @@ export const MaterialColumn: React.FC<MaterialColumnProps> = ({
   onPreview,
   onDownload,
 }) => (
-  <div className="rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-5 shadow-sm">
+  <div className="rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-4 sm:p-5 shadow-sm min-w-0">
     <h3 className="font-semibold text-base text-brand-navy dark:text-brand-paper flex items-center gap-2 mb-4">
       {icon}
       {title}
@@ -67,19 +67,19 @@ export const MaterialColumn: React.FC<MaterialColumnProps> = ({
                     <Circle className="w-5 h-5" />
                   )}
                 </button>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <Link
                     to={`/materiais/${encodeURIComponent(item.slug)}`}
-                    className="font-semibold text-sm text-brand-navy dark:text-brand-paper hover:text-brand-royal dark:hover:text-brand-goldBright hover:underline leading-snug block"
+                    className="font-semibold text-sm text-brand-navy dark:text-brand-paper hover:text-brand-royal dark:hover:text-brand-goldBright hover:underline leading-snug block break-words"
                   >
                     {item.nome}
                   </Link>
                   {item.descricao && item.descricao !== item.nome && (
-                    <p className="text-xs text-[#5B6475] dark:text-brand-blueMuted mt-0.5 line-clamp-1">
+                    <p className="text-xs text-[#5B6475] dark:text-brand-blueMuted mt-0.5 line-clamp-1 break-words">
                       {item.descricao}
                     </p>
                   )}
-                  <div className="flex items-center gap-2.5 mt-1.5 text-[11px] text-[#6A7385] dark:text-[#9DB3CF] font-mono">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 mt-1.5 text-[11px] text-[#6A7385] dark:text-[#9DB3CF] font-mono">
                     <span>{formatBytes(item.tamanho)}</span>
                     <span>&bull;</span>
                     <span>{item.downloads} downloads</span>
@@ -87,21 +87,21 @@ export const MaterialColumn: React.FC<MaterialColumnProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+              <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => onPreview(item)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-brand-border dark:border-[#2C4568] bg-brand-ivory dark:bg-brand-slate text-brand-navy dark:text-brand-paper hover:border-brand-royal transition-colors"
+                  className="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-brand-border dark:border-[#2C4568] bg-brand-ivory dark:bg-brand-slate text-brand-navy dark:text-brand-paper hover:border-brand-royal transition-colors"
                 >
-                  <Eye className="w-3.5 h-3.5" />
+                  <Eye className="w-3.5 h-3.5 shrink-0" />
                   Visualizar
                 </button>
                 <a
                   href={item.download_url}
                   onClick={() => onDownload(item)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-gold hover:bg-brand-goldBright text-brand-navy transition-colors"
+                  className="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-gold hover:bg-brand-goldBright text-brand-navy transition-colors"
                 >
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-3.5 h-3.5 shrink-0" />
                   Baixar
                 </a>
               </div>

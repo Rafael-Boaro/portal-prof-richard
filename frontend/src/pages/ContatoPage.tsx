@@ -74,7 +74,7 @@ export const ContatoPage: React.FC = () => {
 
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[0.85fr,1.15fr] gap-8 items-start">
-          <aside className="rounded-2xl bg-brand-navy dark:bg-brand-slate text-brand-paper p-7 space-y-6 shadow-editorial border border-brand-gold/30">
+          <aside className="rounded-2xl bg-brand-navy dark:bg-brand-slate text-brand-paper p-5 sm:p-7 space-y-6 shadow-editorial border border-brand-gold/30 min-w-0">
             <div>
               <h2 className="font-serif text-2xl font-bold">Informações do Portal</h2>
               <p className="text-sm text-brand-blueMuted mt-2 leading-relaxed">
@@ -116,7 +116,7 @@ export const ContatoPage: React.FC = () => {
             </div>
           </aside>
 
-          <div className="rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-6 sm:p-8 shadow-sm">
+          <div className="rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-5 sm:p-8 shadow-sm min-w-0">
             {sentSuccess && (
               <div
                 role="alert"
@@ -145,7 +145,7 @@ export const ContatoPage: React.FC = () => {
                     value={nome}
                     onChange={(e) => setNome(e.target.value)}
                     placeholder="Ex: Maria Eduarda"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink text-sm text-brand-navy dark:text-brand-paper focus:outline-none focus:border-brand-royal"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink text-base sm:text-sm text-brand-navy dark:text-brand-paper focus:outline-none focus:border-brand-royal"
                   />
                   {errors.nome && <p className="text-xs text-red-600 dark:text-red-400 mt-1">{errors.nome}</p>}
                 </div>
@@ -161,7 +161,7 @@ export const ContatoPage: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="seuemail@dominio.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink text-sm text-brand-navy dark:text-brand-paper focus:outline-none focus:border-brand-royal"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink text-base sm:text-sm text-brand-navy dark:text-brand-paper focus:outline-none focus:border-brand-royal"
                   />
                   {errors.email && <p className="text-xs text-red-600 dark:text-red-400 mt-1">{errors.email}</p>}
                 </div>
@@ -176,7 +176,7 @@ export const ContatoPage: React.FC = () => {
                     id="c-tipo"
                     value={tipo}
                     onChange={(e) => setTipo(e.target.value as typeof tipo)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink text-sm text-brand-navy dark:text-brand-paper focus:outline-none focus:border-brand-royal"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink text-base sm:text-sm text-brand-navy dark:text-brand-paper focus:outline-none focus:border-brand-royal"
                   >
                     <option value="aluno">Aluno(a)</option>
                     <option value="professor">Professor(a)</option>
@@ -195,7 +195,7 @@ export const ContatoPage: React.FC = () => {
                     value={assunto}
                     onChange={(e) => setAssunto(e.target.value)}
                     placeholder="Ex: Dúvida na lista de Cinemática"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink text-sm text-brand-navy dark:text-brand-paper focus:outline-none focus:border-brand-royal"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink text-base sm:text-sm text-brand-navy dark:text-brand-paper focus:outline-none focus:border-brand-royal"
                   />
                 </div>
               </div>
@@ -211,7 +211,7 @@ export const ContatoPage: React.FC = () => {
                   value={mensagem}
                   onChange={(e) => setMensagem(e.target.value)}
                   placeholder="Escreva sua mensagem com detalhes..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink text-sm text-brand-navy dark:text-brand-paper focus:outline-none focus:border-brand-royal resize-y"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border dark:border-[#2C4568] bg-brand-paper dark:bg-brand-ink text-base sm:text-sm text-brand-navy dark:text-brand-paper focus:outline-none focus:border-brand-royal resize-y"
                 />
                 {errors.mensagem && <p className="text-xs text-red-600 dark:text-red-400 mt-1">{errors.mensagem}</p>}
               </div>

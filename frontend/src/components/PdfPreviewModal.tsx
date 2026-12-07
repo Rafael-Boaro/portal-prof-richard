@@ -50,8 +50,8 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ attachment, on
       aria-labelledby="pdf-modal-title"
     >
       <div className="bg-brand-ivory dark:bg-brand-slate w-full max-w-5xl h-[96dvh] sm:h-[88dvh] rounded-t-2xl sm:rounded-2xl shadow-2xl border border-brand-border dark:border-[#2C4568] flex flex-col overflow-hidden">
-        <div className="px-4 sm:px-6 py-3.5 border-b border-brand-border dark:border-[#2C4568] flex items-center justify-between gap-4 bg-brand-paperDim dark:bg-brand-navy">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="px-3.5 sm:px-6 py-3 border-b border-brand-border dark:border-[#2C4568] flex items-center justify-between gap-2 sm:gap-4 bg-brand-paperDim dark:bg-brand-navy">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-brand-blueSoft dark:bg-brand-ink text-brand-royal dark:text-brand-goldBright flex items-center justify-center shrink-0">
               <FileText className="w-5 h-5" />
             </div>
@@ -67,12 +67,12 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ attachment, on
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <a
               href={attachment.preview_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-brand-border dark:border-[#2C4568] text-brand-navy dark:text-brand-paper hover:bg-brand-paper dark:hover:bg-brand-ink transition-colors"
+              className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-brand-border dark:border-[#2C4568] text-brand-navy dark:text-brand-paper hover:bg-brand-paper dark:hover:bg-brand-ink transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               Nova aba
@@ -80,15 +80,17 @@ export const PdfPreviewModal: React.FC<PdfPreviewModalProps> = ({ attachment, on
             <a
               href={attachment.download_url}
               onClick={() => onDownload?.(attachment)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-brand-gold hover:bg-brand-goldBright text-brand-navy transition-colors"
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-brand-gold hover:bg-brand-goldBright text-brand-navy whitespace-nowrap transition-colors"
             >
-              <Download className="w-4 h-4" />
-              Baixar PDF
+              <Download className="w-4 h-4 shrink-0" />
+              <span>
+                Baixar<span className="hidden sm:inline"> PDF</span>
+              </span>
             </a>
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg text-[#5B6475] hover:text-brand-navy dark:text-brand-blueMuted dark:hover:text-white hover:bg-brand-paper dark:hover:bg-brand-ink transition-colors"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#5B6475] hover:text-brand-navy dark:text-brand-blueMuted dark:hover:text-white hover:bg-brand-paper dark:hover:bg-brand-ink transition-colors"
               aria-label="Fechar pré-visualização"
             >
               <X className="w-5 h-5" />

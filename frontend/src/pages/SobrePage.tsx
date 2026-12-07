@@ -19,8 +19,8 @@ export const SobrePage: React.FC = () => {
 
   return (
     <>
-      <section className="bg-brand-navy dark:bg-brand-ink text-brand-paper border-b border-brand-gold/30 py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+      <section className="bg-brand-navy dark:bg-brand-ink text-brand-paper border-b border-brand-gold/30 py-12 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-6 sm:gap-8 md:gap-12">
           <div className="shrink-0">
             <picture>
               {profImg.webpSrcSet && (
@@ -31,11 +31,11 @@ export const SobrePage: React.FC = () => {
                 alt="Professor Me. Richard"
                 width={192}
                 height={192}
-                className="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover border-4 border-brand-gold shadow-2xl"
+                className="w-32 h-32 sm:w-44 sm:h-44 rounded-full object-cover border-4 border-brand-gold shadow-2xl"
               />
             </picture>
           </div>
-          <div>
+          <div className="text-center md:text-left min-w-0">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E3659] border border-brand-gold/35 text-xs font-semibold text-brand-goldBright mb-4">
               <Award className="w-3.5 h-3.5" />
               Perfil Acadêmico &amp; Trajetória
@@ -54,8 +54,8 @@ export const SobrePage: React.FC = () => {
 
       <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
-          <div className="grid md:grid-cols-3 gap-6">
-            <article className="rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-7 shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <article className="rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-5 sm:p-7 shadow-sm">
               <div className="w-11 h-11 rounded-xl bg-brand-blueSoft text-brand-royal dark:bg-brand-ink dark:text-brand-goldBright flex items-center justify-center mb-5">
                 <GraduationCap className="w-6 h-6" />
               </div>
@@ -81,7 +81,7 @@ export const SobrePage: React.FC = () => {
               </ul>
             </article>
 
-            <article className="rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-7 shadow-sm">
+            <article className="rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-5 sm:p-7 shadow-sm">
               <div className="w-11 h-11 rounded-xl bg-brand-goldSoft text-brand-goldDeep dark:bg-brand-ink dark:text-brand-goldBright flex items-center justify-center mb-5">
                 <Briefcase className="w-6 h-6" />
               </div>
@@ -103,7 +103,7 @@ export const SobrePage: React.FC = () => {
               </ul>
             </article>
 
-            <article className="rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-7 shadow-sm flex flex-col">
+            <article className="md:col-span-2 lg:col-span-1 rounded-2xl bg-brand-ivory dark:bg-brand-slate border border-brand-border dark:border-[#2C4568] p-5 sm:p-7 shadow-sm flex flex-col">
               <div className="w-11 h-11 rounded-xl bg-brand-sageSoft text-brand-teal dark:bg-brand-ink dark:text-[#8EC9B1] flex items-center justify-center mb-5">
                 <BookOpen className="w-6 h-6" />
               </div>
@@ -203,18 +203,23 @@ export const SobrePage: React.FC = () => {
           aria-modal="true"
           aria-labelledby="scientist-title"
         >
-          <div className="bg-brand-ivory dark:bg-brand-slate max-w-2xl w-full max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl border border-brand-border dark:border-[#2C4568] shadow-2xl relative">
-            <button
-              type="button"
-              onClick={() => setSelectedScientist(null)}
-              className="sticky sm:absolute top-3 right-3 float-right sm:float-none z-10 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-brand-paperDim dark:bg-brand-ink text-brand-navy dark:text-brand-paper border border-brand-border dark:border-[#2C4568]"
-              aria-label="Fechar biografia"
-            >
-              <X className="w-4 h-4" />
-            </button>
+          <div className="bg-brand-ivory dark:bg-brand-slate max-w-2xl w-full max-h-[92dvh] rounded-t-3xl sm:rounded-2xl border border-brand-border dark:border-[#2C4568] shadow-2xl flex flex-col overflow-hidden">
+            <div className="px-5 sm:px-6 py-3 border-b border-brand-border dark:border-[#2C4568] bg-brand-paper/90 dark:bg-brand-ink/90 flex items-center justify-between gap-3 shrink-0">
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-royal dark:text-brand-goldBright truncate">
+                Biografia &bull; {selectedScientist.name}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedScientist(null)}
+                className="min-w-[44px] min-h-[44px] -my-1 -mr-2 flex items-center justify-center rounded-full bg-brand-paperDim dark:bg-brand-slate text-brand-navy dark:text-brand-paper border border-brand-border dark:border-[#2C4568] hover:bg-brand-gold hover:text-brand-navy transition-colors shrink-0"
+                aria-label="Fechar biografia"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
-            <div className="grid sm:grid-cols-[190px,1fr] gap-5 sm:gap-6 p-5 sm:p-8 clear-both">
-              <div>
+            <div className="overflow-y-auto grid sm:grid-cols-[190px,1fr] gap-5 sm:gap-6 p-5 sm:p-8 flex-1">
+              <div className="max-w-[180px] sm:max-w-none mx-auto sm:mx-0 w-full">
                 <img
                   src={selectedScientist.image}
                   alt={selectedScientist.name}
